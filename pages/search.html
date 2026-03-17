@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caută — RentMyLook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/search.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar__logo">
+      RentMyLook
+      <span class="topbar__tagline">îmbracă · returnează · repetă</span>
+    </div>
+    <div class="topbar__actions">
+      <button class="topbar__icon-btn" id="filterBtn" aria-label="Filtre">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+      </button>
+      <button class="topbar__icon-btn" id="menuBtn" aria-label="Meniu">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="search-main">
+
+    <!-- Search bar -->
+    <div class="search-bar-wrap">
+      <div class="search-bar">
+        <svg class="search-bar__icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="searchInput" type="text" placeholder="Caută ținute, branduri..." class="search-bar__input" autocomplete="off" />
+        <button class="search-bar__clear" id="clearBtn" style="display:none">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category chips -->
+    <div class="chips-row" id="categoryChips">
+      <button class="chip chip--active" data-cat="Toate">Toate</button>
+      <button class="chip chip--default" data-cat="Rochii">Rochii</button>
+      <button class="chip chip--default" data-cat="Jachete">Jachete</button>
+      <button class="chip chip--default" data-cat="Costume">Costume</button>
+      <button class="chip chip--default" data-cat="Bluze">Bluze</button>
+      <button class="chip chip--default" data-cat="Fuste">Fuste</button>
+      <button class="chip chip--default" data-cat="Pantaloni">Pantaloni</button>
+    </div>
+
+    <!-- Results count -->
+    <div class="results-meta">
+      <span id="resultsCount">6 articole</span>
+    </div>
+
+    <!-- Grid -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <div style="height:80px"></div>
+  </main>
+
+  <!-- FILTER SHEET -->
+  <div class="overlay" id="filterOverlay" style="display:none"></div>
+  <div class="sheet" id="filterSheet" style="display:none">
+    <div class="sheet__handle"></div>
+    <div class="sheet-header">
+      <h3 class="sheet-title">Filtre</h3>
+      <button class="sheet-reset" id="resetFilters">Resetează</button>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-group__label">Mărimi</p>
+      <div class="chips-wrap" id="sizeChips">
+        <button class="chip chip--default" data-size="XS">XS</button>
+        <button class="chip chip--default" data-size="S">S</button>
+        <button class="chip chip--default" data-size="M">M</button>
+        <button class="chip chip--default" data-size="L">L</button>
+        <button class="chip chip--default" data-size="XL">XL</button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-group__label">Oraș</p>
+      <div class="chips-wrap" id="cityChips">
+        <button class="chip chip--active" data-city="Toate">Toate</button>
+        <button class="chip chip--default" data-city="București">București</button>
+        <button class="chip chip--default" data-city="Cluj">Cluj</button>
+        <button class="chip chip--default" data-city="Timișoara">Timișoara</button>
+        <button class="chip chip--default" data-city="Iași">Iași</button>
+        <button class="chip chip--default" data-city="Brașov">Brașov</button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <div class="filter-price-header">
+        <p class="filter-group__label" style="margin:0">Preț maxim / zi</p>
+        <span id="priceVal" class="filter-price-val">60 lei</span>
+      </div>
+      <input type="range" id="priceRange" min="5" max="100" value="60" class="price-range" />
+    </div>
+
+    <div class="filter-group">
+      <p class="filter-group__label">Disponibilitate</p>
+      <div class="chips-wrap">
+        <button class="chip chip--active" data-avail="Toate">Toate</button>
+        <button class="chip chip--default" data-avail="Disponibil">Disponibil acum</button>
+      </div>
+    </div>
+
+    <button class="btn btn--dark" id="applyFilters" style="width:100%">Aplică filtrele</button>
+  </div>
+
+  <!-- LISTING DETAIL SHEET -->
+  <div class="overlay" id="detailOverlay" style="display:none"></div>
+  <div class="sheet" id="detailSheet" style="display:none; padding:0">
+    <div id="detailContent"></div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="../index.html" class="bottom-nav__item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Acasă</span>
+    </a>
+    <a href="search.html" class="bottom-nav__item bottom-nav__item--active">
+      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+      <span>Caută</span>
+    </a>
+    <button class="bottom-nav__plus" onclick="window.location.href='upload.html'">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <a href="messages.html" class="bottom-nav__item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Mesaje</span>
+    </a>
+    <a href="favorites.html" class="bottom-nav__item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Favorite</span>
+    </a>
+  </nav>
+
+  <script src="../js/search.js"></script>
+  <script src="../js/drawer.js"></script>
+</body>
+</html>

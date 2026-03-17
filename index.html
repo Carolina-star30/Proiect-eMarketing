@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentMyLook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       TOP BAR
+  ═══════════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar__logo">
+      RentMyLook
+      <span class="topbar__tagline">îmbracă · returnează · repetă</span>
+    </div>
+    <div class="topbar__actions">
+      <button class="topbar__icon-btn" aria-label="Notificări">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <button class="topbar__icon-btn" id="menuBtn" aria-label="Meniu">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="topbar__avatar">
+        <img src="https://i.pravatar.cc/40?img=11" alt="Profil" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN SCROLL CONTENT
+  ═══════════════════════════════════════════ -->
+  <main class="home-main">
+
+    <!-- 1. HERO SLIDER -->
+    <section class="hero-slider" id="heroSlider">
+      <div class="hero-slider__track" id="heroTrack">
+
+        <!-- Slide 1 — Brand statement -->
+        <div class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=900&q=85"
+            alt="Fashion editorial"
+            class="hero-slide__img"
+            loading="eager"
+          />
+          <div class="hero-slide__overlay"></div>
+          <div class="hero-slide__content hero-slide__content--left">
+            <p class="hero-slide__eyebrow">Primăvară · Vară 2025</p>
+            <h1 class="hero-slide__title">
+              Moda care<br /><em>circulă</em><br />nu se pierde.
+            </h1>
+            <a href="pages/search.html" class="btn btn--light">Explorează ținutele</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 — "Date your dress" -->
+        <div class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&q=85"
+            alt="Date your dress"
+            class="hero-slide__img"
+            loading="lazy"
+          />
+          <div class="hero-slide__overlay hero-slide__overlay--dark"></div>
+          <div class="hero-slide__content hero-slide__content--center">
+            <p class="hero-slide__quote">"Date your dress,<br />don't marry it."</p>
+            <p class="hero-slide__sub">Împrumută. Strălucește. Returnează.</p>
+            <a href="#cum-functioneaza" class="btn btn--light">Află mai mult</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 — For who -->
+        <div class="hero-slide">
+          <img
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=900&q=85"
+            alt="Pentru tine"
+            class="hero-slide__img"
+            loading="lazy"
+          />
+          <div class="hero-slide__overlay"></div>
+          <div class="hero-slide__content hero-slide__content--left">
+            <p class="hero-slide__eyebrow">Pentru tine, dacă</p>
+            <h2 class="hero-slide__title hero-slide__title--sm">
+              Vrei să arăți<br />diferit în fiecare<br /><em>weekend</em>.
+            </h2>
+            <a href="pages/search.html" class="btn btn--light">Găsește ținuta</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Slider dots -->
+      <div class="hero-slider__dots" id="heroDots">
+        <button class="dot dot--active" data-idx="0"></button>
+        <button class="dot" data-idx="1"></button>
+        <button class="dot" data-idx="2"></button>
+      </div>
+
+      <!-- Arrows -->
+      <button class="hero-slider__arrow hero-slider__arrow--prev" id="heroPrev" aria-label="Înapoi">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="hero-slider__arrow hero-slider__arrow--next" id="heroNext" aria-label="Înainte">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </section>
+
+    <!-- 2. VALUE PROPS — Ce câștigă utilizatorul -->
+    <section class="value-section">
+      <div class="value-section__header">
+        <p class="label-caps">De ce RentMyLook</p>
+        <h2 class="section-title">Garderoba ta<br /><em>fără limite</em></h2>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <span class="value-card__icon">✨</span>
+          <h3 class="value-card__title">Mereu trendy</h3>
+          <p class="value-card__desc">Accesezi mii de ținute premium fără să le cumperi. Un look nou de fiecare dată.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-card__icon">💸</span>
+          <h3 class="value-card__title">Economisești</h3>
+          <p class="value-card__desc">O rochie Zara de 300 lei — la 18 lei/zi. Plătești doar zilele în care o porți.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-card__icon">🌱</span>
+          <h3 class="value-card__title">Sustenabil</h3>
+          <p class="value-card__desc">Fiecare împrumut reduce risipa modei. Garderoba circulară e moda viitorului.</p>
+        </div>
+        <div class="value-card">
+          <span class="value-card__icon">📦</span>
+          <h3 class="value-card__title">Simplu & rapid</h3>
+          <p class="value-card__desc">Primeși și returnezi prin EasyBox, oriunde în România. Fără întâlniri.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PENTRU CINE — Target segment -->
+    <section class="for-who-section">
+      <div class="for-who-inner">
+        <div class="for-who-text">
+          <p class="label-caps">Segmentul tău</p>
+          <h2 class="section-title">E pentru tine dacă...</h2>
+          <ul class="for-who-list">
+            <li>Ești studentă sau tânără profesionistă care iubește moda</li>
+            <li>Nu vrei să porți aceeași rochie la fiecare petrecere</li>
+            <li>Vrei să arăți premium fără să cheltui premium</li>
+            <li>Crezi că moda responsabilă e viitorul, nu un compromis</li>
+          </ul>
+          <a href="pages/search.html" class="btn btn--dark">Începe să explorezi</a>
+        </div>
+        <div class="for-who-image">
+          <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=85"
+            alt="Pentru cine"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOW IT WORKS -->
+    <section class="how-section" id="cum-functioneaza">
+      <p class="label-caps" style="text-align:center">Proces simplu</p>
+      <h2 class="section-title" style="text-align:center">Cum funcționează</h2>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step__num">01</div>
+          <div class="how-step__body">
+            <h4>Alegi & rezervi</h4>
+            <p>Găsești ținuta perfectă, selectezi zilele și plătești securizat în aplicație.</p>
+          </div>
+        </div>
+        <div class="how-step__line"></div>
+        <div class="how-step">
+          <div class="how-step__num">02</div>
+          <div class="how-step__body">
+            <h4>Primești prin EasyBox</h4>
+            <p>Proprietara trimite ținuta la cel mai apropiat EasyBox de tine, oriunde în România.</p>
+          </div>
+        </div>
+        <div class="how-step__line"></div>
+        <div class="how-step">
+          <div class="how-step__num">03</div>
+          <div class="how-step__body">
+            <h4>Scanezi QR</h4>
+            <p>Codul QR unic confirmă ridicarea și pornește cronometrul automat.</p>
+          </div>
+        </div>
+        <div class="how-step__line"></div>
+        <div class="how-step">
+          <div class="how-step__num">04</div>
+          <div class="how-step__body">
+            <h4>Returnezi & evaluezi</h4>
+            <p>Trimiți înapoi prin EasyBox, scanezi QR de confirmare și garanția îți este returnată.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EDITORIAL GRID — Inspirație vizuală -->
+    <section class="editorial-section">
+      <p class="label-caps">Inspirație</p>
+      <h2 class="section-title">Ținute disponibile acum</h2>
+      <div class="editorial-grid">
+        <div class="editorial-card editorial-card--tall">
+          <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=600&q=85" alt="Rochie midi" loading="lazy" />
+          <div class="editorial-card__info">
+            <span class="editorial-card__brand">Zara Studio</span>
+            <span class="editorial-card__name">Rochie Midi Satinat</span>
+            <span class="editorial-card__price">18 lei/zi</span>
+          </div>
+        </div>
+        <div class="editorial-card">
+          <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=85" alt="Blazer" loading="lazy" />
+          <div class="editorial-card__info">
+            <span class="editorial-card__brand">H&M Conscious</span>
+            <span class="editorial-card__name">Blazer Oversized</span>
+            <span class="editorial-card__price">14 lei/zi</span>
+          </div>
+        </div>
+        <div class="editorial-card">
+          <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&q=85" alt="Fusta" loading="lazy" />
+          <div class="editorial-card__info">
+            <span class="editorial-card__brand">Stradivarius</span>
+            <span class="editorial-card__name">Fustă Plisată Roz</span>
+            <span class="editorial-card__price">11 lei/zi</span>
+          </div>
+        </div>
+        <div class="editorial-card editorial-card--wide">
+          <img src="https://images.unsplash.com/photo-1548624313-0396886a3e24?w=600&q=85" alt="Costum" loading="lazy" />
+          <div class="editorial-card__info">
+            <span class="editorial-card__brand">Mango Suit</span>
+            <span class="editorial-card__name">Costum Pantalon</span>
+            <span class="editorial-card__price">22 lei/zi</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:32px">
+        <a href="pages/search.html" class="btn btn--dark">Vezi toate ținutele</a>
+      </div>
+    </section>
+
+    <!-- 6. CREDIBILITATE -->
+    <section class="credibility-section">
+      <div class="credibility-inner">
+        <div class="credibility-stat">
+          <span class="credibility-stat__num">4.8k+</span>
+          <span class="credibility-stat__label">ținute active</span>
+        </div>
+        <div class="credibility-divider"></div>
+        <div class="credibility-stat">
+          <span class="credibility-stat__num">2.1k</span>
+          <span class="credibility-stat__label">utilizatoare</span>
+        </div>
+        <div class="credibility-divider"></div>
+        <div class="credibility-stat">
+          <span class="credibility-stat__num">⭐ 4.9</span>
+          <span class="credibility-stat__label">rating mediu</span>
+        </div>
+        <div class="credibility-divider"></div>
+        <div class="credibility-stat">
+          <span class="credibility-stat__num">38</span>
+          <span class="credibility-stat__label">orașe</span>
+        </div>
+      </div>
+      <p class="credibility-proof">
+        „Peste 94% din împrumuturi se returnează la timp. Comunitatea noastră construiește moda circulară în România."
+      </p>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="faq-section">
+      <p class="label-caps" style="text-align:center">Întrebări frecvente</p>
+      <h2 class="section-title" style="text-align:center">FAQ</h2>
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary class="faq-item__q">
+            Ce se întâmplă dacă ținuta se deteriorează?
+            <span class="faq-item__icon">+</span>
+          </summary>
+          <p class="faq-item__a">
+            Fiecare împrumut include o garanție returnabilă care acoperă uzura normală. În cazul deteriorărilor semnificative, există un protocol clar de soluționare prin platforma noastră — tu ești protejată indiferent de situație.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">
+            Cum funcționează livrarea prin EasyBox?
+            <span class="faq-item__icon">+</span>
+          </summary>
+          <p class="faq-item__a">
+            Proprietara trimite ținuta împachetată la cel mai apropiat EasyBox de tine. Primești un cod unic pe telefon, scanezi, ridici. La returnare, tu faci același lucru. Fără întâlniri, fără stres — funcționează 24/7.
+          </p>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-item__q">
+            Pot și eu să închiriez hainele mele prin RentMyLook?
+            <span class="faq-item__icon">+</span>
+          </summary>
+          <p class="faq-item__a">
+            Absolut. Apasă butonul „+" din aplicație, adaugă fotografii și setează prețul. Tu decizi disponibilitatea, prețul pe zi și condițiile. Câștigurile se transferă direct în contul tău după fiecare returnare confirmată.
+          </p>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- Spacer for bottom nav -->
+    <div style="height: 80px;"></div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       BOTTOM NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav__item bottom-nav__item--active">
+      <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>Acasă</span>
+    </a>
+    <a href="pages/search.html" class="bottom-nav__item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <span>Caută</span>
+    </a>
+    <button class="bottom-nav__plus" onclick="window.location.href='pages/upload.html'">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </button>
+    <a href="pages/messages.html" class="bottom-nav__item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Mesaje</span>
+    </a>
+    <a href="pages/favorites.html" class="bottom-nav__item">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Favorite</span>
+    </a>
+  </nav>
+
+  <script src="js/home.js"></script>
+  <script src="js/drawer.js"></script>
+</body>
+</html>
